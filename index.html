@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Mente Serena | Psicologia e Bem-Estar</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cor-primaria: #2d6a6a;
+            --cor-secundaria: #3a8a8a;
+            --cor-fundo: #fdfaf6;
+            --cor-branco: #ffffff;
+            --cor-texto: #333333;
+            --cor-texto-claro: #555555;
+            --sombra-suave: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 2rem;
+        }
+        
+        h1, h2, h3 {
+            color: var(--cor-primaria);
+            font-weight: 600;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+        }
+
+        p.subtitle {
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--cor-texto-claro);
+        }
+
+        .text-center { text-align: center; }
+        
+        section {
+            padding: 5rem 0;
+        }
+
+        /* --- Cabeçalho e Navegação --- */
+        .header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            text-decoration: none;
+        }
+
+        .navbar ul { list-style: none; display: flex; }
+        .navbar ul li { margin-left: 2rem; }
+        .navbar ul li a {
+            color: var(--cor-texto-claro);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .navbar ul li a:hover { color: var(--cor-primaria); }
+
+        /* --- Hero Section (Início) --- */
+        #inicio {
+            padding-top: 120px;
+            min-height: 95vh;
+            display: flex;
+            align-items: center;
+        }
+        .hero-container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        .hero-text { flex: 1; }
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--cor-texto-claro);
+            margin-bottom: 2.5rem;
+        }
+        .hero-image { flex: 1; }
+        .hero-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .btn {
+            display: inline-block;
+            background: var(--cor-secundaria);
+            color: var(--cor-branco);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: var(--cor-primaria);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        /* --- Estilo Geral dos Cards --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: var(--cor-branco);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+        }
+        .card .icon {
+            margin-bottom: 1.5rem;
+            color: var(--cor-secundaria);
+        }
+        .card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .card p { color: var(--cor-texto-claro); font-size: 0.95rem; }
+        
+        /* --- Seções Específicas --- */
+        #sobre, #especialistas, #depoimentos, #contato { background-color: var(--cor-branco); }
+
+        #especialistas .card img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: 4px solid var(--cor-fundo);
+        }
+
+        #depoimentos .testimonial-card {
+            background: var(--cor-fundo);
+            border-left: 5px solid var(--cor-secundaria);
+            text-align: left;
+        }
+        #depoimentos .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        #depoimentos .testimonial-card cite {
+            font-weight: 600;
+            color: var(--cor-primaria);
+        }
+
+        #faq .accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .accordion-item { border-bottom: 1px solid #eee; }
+        .accordion-header {
+            width: 100%; background: none; border: none; text-align: left;
+            padding: 1.5rem 1rem; font-size: 1.1rem; font-weight: 500;
+            color: var(--cor-primaria); cursor: pointer; transition: background-color 0.3s;
+            position: relative; padding-right: 40px;
+        }
+        .accordion-header:hover { background-color: #f7f7f7; }
+        .accordion-header::after {
+            content: '+'; position: absolute; right: 1rem; font-size: 1.5rem;
+            color: var(--cor-secundaria); transition: transform 0.3s;
+        }
+        .accordion-header.active::after { transform: rotate(45deg); }
+        .accordion-content {
+            max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out;
+            background: #fafafa;
+        }
+        .accordion-content p { padding: 1.5rem; }
+
+        #blog .post-card {
+            background: var(--cor-branco); border-radius: 10px;
+            box-shadow: var(--sombra-suave); overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        #blog .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        #blog .post-card img { width: 100%; height: 220px; object-fit: cover; }
+        #blog .post-content { padding: 1.5rem; }
+        #blog .post-content h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .link-discreto {
+            color: var(--cor-secundaria); text-decoration: none; font-weight: 500;
+        }
+
+        #contato .contact-wrapper {
+            display: flex; gap: 3rem; align-items: flex-start;
+        }
+        #contato .contact-info { flex: 1; }
+        #contato .contact-form { flex: 2; }
+        #contato .contact-info p { margin-bottom: 1.5rem; }
+        #contato .contact-info svg {
+            width: 20px; vertical-align: middle; margin-right: 10px;
+            color: var(--cor-secundaria);
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label {
+            display: block; margin-bottom: 0.5rem; font-weight: 500;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 0.9rem; border: 1px solid #ddd;
+            border-radius: 5px; font-family: 'Poppins', sans-serif;
+        }
+        
+        .map-container {
+            margin-top: 3rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .footer {
+            background: var(--cor-primaria);
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            padding: 3rem 0;
+        }
+        .footer p { margin-bottom: 0.5rem; }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .hero-container { flex-direction: column; text-align: center; }
+            .hero-image { margin-top: 2rem; }
+            .hero-text h1 { font-size: 2.8rem; }
+        }
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; }
+            .navbar ul { padding: 1rem 0; margin-left: 0; }
+            .navbar ul li { margin: 0 0.7rem; }
+            .grid-3 { grid-template-columns: 1fr; }
+            #contato .contact-wrapper { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="#inicio" class="logo">Mente Serena</a>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#especialistas">Especialistas</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="inicio">
+            <div class="container hero-container">
+                <div class="hero-text">
+                    <h1>Sua jornada para o equilíbrio começa aqui.</h1>
+                    <p>Oferecemos um espaço seguro e acolhedor para você florescer. Descubra o poder da terapia e transforme sua vida.</p>
+                    <a href="#servicos" class="btn">Conheça nossos serviços</a>
+                </div>
+                <div class="hero-image">
+                    <img src="img/hero.jpg" alt="Mulher sorrindo em um campo florido, representando bem-estar">
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre">
+            <div class="container text-center">
+                <h2>Cuidado, Confiança e Transformação</h2>
+                <p class="subtitle">Na Clínica Mente Serena, acreditamos que a saúde mental é a base para uma vida plena. Nossa equipe está dedicada a guiar você por um caminho de autoconhecimento, superação e bem-estar, com abordagens terapêuticas modernas e humanizadas.</p>
+            </div>
+        </section>
+
+        <section id="servicos">
+            <div class="container">
+                <h2>Como Podemos Ajudar</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24a104,104,0,1,0,104,104A104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm40-88a40,40,0,1,1-40-40A40,40,0,0,1,168,128Z"></path></svg></div>
+                        <h3>Terapia Individual</h3>
+                        <p>Um espaço confidencial para tratar ansiedade, depressão, estresse e questões de desenvolvimento pessoal.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 256 256"><path d="M100,56a44,44,0,1,1-44,44A44.05,44.05,0,0,1,100,56Zm100,44a44,44,0,1,0-44-44A44.05,44.05,0,0,0,200,100Zm-2,56H58a52,52,0,0,0-52,52,8,8,0,0,0,8,8H242a8,8,0,0,0,8-8A52,52,0,0,0,198,156Z"></path></svg></div>
+                        <h3>Terapia de Casal</h3>
+                        <p>Melhore a comunicação e fortaleça vínculos afetivos para uma relação mais saudável e construtiva.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 256 256"><path d="M228,88.38a92.1,92.1,0,0,0-63.51-64.44,8,8,0,0,0-9.42,4.44l-11,27.46a8,8,0,0,1-1.89,3.5,73.13,73.13,0,0,0-24.36,0,8,8,0,0,1-1.89-3.5L105,28.38a8,8,0,0,0-9.42-4.44A92.1,92.1,0,0,0,32.06,88.38,8,8,0,0,0,36,96H220a8,8,0,0,0,8-7.62ZM217.6,112H38.4a92.09,92.09,0,0,0,89.6,88,92.09,92.09,0,0,0,89.6-88Z"></path></svg></div>
+                        <h3>Orientação Vocacional</h3>
+                        <p>Apoio para jovens e adultos na jornada de descoberta profissional, alinhando paixões e habilidades.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="especialistas">
+            <div class="container">
+                <h2>Conheça Nossos Especialistas</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <img src="img/psicologa-ana.jpg" alt="Foto da Psicóloga Dra. Ana Moreira">
+                        <h3>Dra. Ana Moreira</h3>
+                        <p>Especialista em Terapia Cognitivo-Comportamental (TCC), com foco em transtornos de ansiedade.</p>
+                    </div>
+                    <div class="card">
+                        <img src="img/psicologo-bruno.jpg" alt="Foto do Psicólogo Dr. Bruno Costa">
+                        <h3>Dr. Bruno Costa</h3>
+                        <p>Psicólogo com abordagem humanista, especializado em terapia de casal e dinâmicas familiares.</p>
+                    </div>
+                    <div class="card">
+                        <img src="img/psicologa-ana.jpg" alt="Foto da Psicóloga Dra. Lia Santos">
+                        <h3>Dra. Lia Santos</h3>
+                        <p>Especialista em psicologia infantil e orientação parental, ajudando a construir lares saudáveis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="depoimentos">
+            <div class="container">
+                <h2>O que nossos pacientes dizem</h2>
+                <div class="grid-3 testimonials-grid">
+                    <div class="testimonial-card">
+                        <p>"Encontrei na Mente Serena um porto seguro. A terapia me ajudou a entender minhas ansiedades e a desenvolver ferramentas para lidar com elas. Sou muito grato."</p>
+                        <cite>– J. S., Paciente</cite>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"O processo terapêutico foi transformador para o meu relacionamento. Aprendemos a nos comunicar de forma mais saudável e empática. Recomendo."</p>
+                        <cite>– M. & R., Terapia de Casal</cite>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Nunca pensei que pudesse me sentir tão leve e em paz comigo mesma. A Dra. Ana é uma profissional incrível, que me guiou com sabedoria e acolhimento."</p>
+                        <cite>– L. P., Paciente</cite>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq">
+            <div class="container">
+                <h2>Perguntas Frequentes</h2>
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">Qual a duração de uma sessão de terapia?</button>
+                        <div class="accordion-content"><p>Nossas sessões têm duração padrão de 50 minutos, um tempo ideal para aprofundar as questões e trabalhar em estratégias terapêuticas de forma focada.</p></div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">Preciso de um diagnóstico para iniciar a terapia?</button>
+                        <div class="accordion-content"><p>Não, de forma alguma. A terapia é um espaço para autoconhecimento e desenvolvimento, independentemente de haver um diagnóstico. Muitas pessoas buscam terapia para lidar com questões do dia a dia ou melhorar relacionamentos.</p></div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">As sessões são confidenciais?</button>
+                        <div class="accordion-content"><p>Sim. O sigilo profissional é um pilar fundamental da psicologia e é seguido rigorosamente por toda a nossa equipe. Tudo o que é discutido em sessão é estritamente confidencial.</p></div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">Oferecem atendimento online?</button>
+                        <div class="accordion-content"><p>Sim, oferecemos tanto sessões presenciais em nossa clínica quanto sessões online por videochamada, proporcionando flexibilidade e conforto para você realizar sua terapia de onde estiver.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog">
+            <div class="container">
+                <h2>Artigos e Reflexões</h2>
+                <div class="grid-3">
+                    <article class="post-card">
+                        <img src="https://images.unsplash.com/photo-1515528348876-8a2b56b50d36?q=80&w=2070&auto=format&fit=crop" alt="Pessoa escrevendo em um diário">
+                        <div class="post-content">
+                            <h3>5 Dicas para Gerenciar o Estresse</h3>
+                            <p>Pequenas mudanças de hábito podem ter um grande impacto na sua saúde mental. Confira dicas práticas para uma rotina mais leve.</p>
+                            <a href="#" class="link-discreto">Leia mais →</a>
+                        </div>
+                    </article>
+                    <article class="post-card">
+                        <img src="https://images.unsplash.com/photo-1584515933487-759828d27720?q=80&w=2070&auto=format&fit=crop" alt="Duas pessoas conversando em um café">
+                        <div class="post-content">
+                            <h3>A Importância da Comunicação</h3>
+                            <p>Entenda por que o diálogo aberto é a chave para construir relações saudáveis e duradouras, seja no amor ou na família.</p>
+                            <a href="#" class="link-discreto">Leia mais →</a>
+                        </div>
+                    </article>
+                     <article class="post-card">
+                        <img src="https://images.unsplash.com/photo-1534603932824-386820573821?q=80&w=1925&auto=format&fit=crop" alt="Caminho em uma floresta">
+                        <div class="post-content">
+                            <h3>O que é o Processo Terapêutico?</h3>
+                            <p>Desmistificando a terapia: entenda como funciona a jornada de autodescoberta com o apoio de um profissional qualificado.</p>
+                            <a href="#" class="link-discreto">Leia mais →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato">
+            <div class="container">
+                <h2>Entre em Contato</h2>
+                <p class="subtitle text-center">O primeiro passo é o mais importante. Estamos aqui para ouvir você.</p>
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h3>Nossas Informações</h3>
+                        <p><svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" fill="currentColor" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,34.8,21.1,72.4,88,124.4,66.9-52,88-89.6,88-124.4A88.1,88.1,0,0,0,128,16Zm0,206.9C79.2,176.3,48,143.2,48,104a80,80,0,0,1,160,0C208,143.2,176.8,176.3,128,222.9Z"></path></svg> Av. Paulista, 1234 - São Paulo, SP</p>
+                        <p><svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" fill="currentColor" viewBox="0 0 256 256"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm-8,16L128,123,40,64ZM32,192V72.9l92.2,59.3a8,8,0,0,0,7.6,0L224,72.9V192Z"></path></svg> contato@menteserena.com.br</p>
+                        <p><svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" fill="currentColor" viewBox="0 0 256 256"><path d="M222.3,157.8c-12.3-12.2-26-23.3-40.4-33.1a16,16,0,0,0-20.2,3.3L144,145.7a72.3,72.3,0,0,1-32.9-32.9L128.8,95.1a16,16,0,0,0,3.3-20.2c-9.8-14.4-20.9-28.1-33.1-40.4a16,16,0,0,0-22.6-1.5L63,46.4A16,16,0,0,0,51.7,60.9,136,136,0,0,0,195.1,204.3a16,16,0,0,0,13.5-11.3l13.4-13.4A16,16,0,0,0,222.3,157.8Z"></path></svg> (11) 98765-4321</p>
+                        <div class="map-container">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.145700452389!2d-46.65657118447587!3d-23.56304996754402!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0x20215ac571b9c39e!2sAvenida%20Paulista%2C%201234%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2001310-100!5e0!3m2!1spt-BR!2sbr!4v1661529590757!5m2!1spt-BR!2sbr" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                    <form class="contact-form" action="https://formsubmit.co/kaique.2025018@aluno.pedreira" method="POST">
+                        <div class="form-group">
+                            <label for="name">Nome Completo</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensagem</label>
+                            <textarea id="message" name="message" rows="6" required placeholder="Conte-nos brevemente como podemos ajudar..."></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; border-radius: 5px;">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Clínica Mente Serena. Todos os direitos reservados.</p>
+            <p>Este é um site fictício criado para fins de demonstração.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.accordion-header').forEach(button => {
+            button.addEventListener('click', () => {
+                const accordionContent = button.nextElementSibling;
+                const isActive = button.classList.contains('active');
+
+                // Opcional: Fechar outros acordeões abertos
+                document.querySelectorAll('.accordion-header').forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.nextElementSibling.style.maxHeight = 0;
+                });
+
+                // Abrir/Fechar o item clicado
+                if (!isActive) {
+                    button.classList.add('active');
+                    accordionContent.style.maxHeight = accordionContent.scrollHeight + 'px';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
